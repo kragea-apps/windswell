@@ -14,7 +14,7 @@ import {writeFileSync} from 'node:fs';
 
 const AREA={north:30,west:-18.5,south:27,east:-13,step:.25,rows:13,cols:23};
 const COLUMNS=['wind','gust','bearing','temperatureUncorrected','pressure','cloud','precipitation'];
-const HOURLY='wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,surface_pressure,cloud_cover,precipitation';
+const HOURLY='wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,pressure_msl,cloud_cover,precipitation';
 const HOURS=96, HOUR=3600, OUT=process.argv[2]||'ifs-canarias-punto.json';
 
 const num=(v,lo,hi)=>Number.isFinite(v)&&v>=lo&&v<=hi;
@@ -64,7 +64,7 @@ const points=list.map(p=>{
  for(let i=i0;i<i0+HOURS;i++){
   const dir=h.wind_direction_10m[i];
   rows.push([h.wind_speed_10m[i],h.wind_gusts_10m[i],Number.isFinite(dir)?Math.round(dir)%360:null,
-   h.temperature_2m[i],h.surface_pressure[i],h.cloud_cover[i],
+   h.temperature_2m[i],h.pressure_msl[i],h.cloud_cover[i],
    Number.isFinite(h.precipitation[i])?Math.max(0,h.precipitation[i]):null]);
  }
  return rows;
